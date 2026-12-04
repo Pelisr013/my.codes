@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-suzano-blue: #03267f;
+  --color-suzano-navy: #002060;
+  --color-suzano-sub: #b4c6e7;
+  --color-suzano-leaf: #007836;
+  --color-suzano-sprout: #00c85a;
+}
+
+body {
+  font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+  background-color: #f4f6f9;
+  color: #1e293b;
+  margin: 0;
+}
+
+/* 1. Regra base obrigatória no Chrome/Edge: zera a largura (vertical) e fixa a altura (horizontal) */
+.ocultar-scrollbar::-webkit-scrollbar {
+  width: 0px !important;   /* Elimina a barra vertical */
+  height: 8px !important;  /* Mantém a barra horizontal */
+}
+
+/* 2. Fundo da trilha (apenas horizontal) */
+.ocultar-scrollbar::-webkit-scrollbar-track:horizontal {
+  background: #e9ecef;
+}
+
+/* 3. Peça deslizante (apenas horizontal) */
+.ocultar-scrollbar::-webkit-scrollbar-thumb:horizontal {
+  background-color: #94a3b8;
+  border-radius: 9999px;
+}
+
+.ocultar-scrollbar::-webkit-scrollbar-thumb:horizontal:hover {
+  background-color: #03267f;
+}
+
+/* 4. Garante transparência total caso o navegador tente desenhar algo na vertical */
+.ocultar-scrollbar::-webkit-scrollbar-track:vertical,
+.ocultar-scrollbar::-webkit-scrollbar-thumb:vertical {
+  background: transparent !important;
+  display: none !important;
+}
+
+/* Usado exclusivamente no container vertical do corpo da tabela:
+   zero reserva de subpixel no zoom em qualquer navegador */
+.ocultar-scrollbar-vertical {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.ocultar-scrollbar-vertical::-webkit-scrollbar {
+  display: none;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* ==========================================================================
+   1. NORMALIZAÇÃO DE BORDAS E NITIDEZ DA MATRIZ (ZERO BUG SUBPIXEL)
+   ========================================================================== */
+.tabela-atlas {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tabela-atlas th,
+.tabela-atlas td {
+  background-clip: padding-box;
+  box-sizing: border-box;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Grades internas padronizadas (apenas direita e base para nunca duplicar 1px) */
+.grade-branca {
+  border-right: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.grade-subtitulo {
+  border-right: 1px solid #8eaadb;
+  border-bottom: 1px solid #8eaadb;
+}
+
+.grade-titulo {
+  border-right: 1px solid #1e3a8a;
+  border-bottom: 1px solid #1e3a8a;
+}
+
+.grade-header-escuro {
+  border-right: 1px solid #1e3a8a;
+  border-bottom: 1px solid #475569;
+}
+
+.grade-header-mes {
+  border-right: 1px solid #6482b8;
+  border-bottom: 1px solid #475569;
+}
+
+/* Moldura externa estilo Excel nas 3 partições (sem conflito com Tailwind) */
+.frame-topo {
+  border-top: 1px solid #475569 !important;
+}
+
+.frame-base {
+  border-bottom: 1px solid #475569 !important;
+}
+
+.frame-esq {
+  border-left: 1px solid #475569 !important;
+}
+
+.frame-dir {
+  border-right: 1px solid #475569 !important;
+}
+
+/* ==========================================================================
+   2. DESLIZE DO SUPER CARD POR TRÁS DAS TABELAS LATERAIS (SEM WILL-CHANGE FIXO)
+   ========================================================================== */
+@keyframes cardDireitaEsquerdaA {
+  0% { transform: translateX(68px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes cardDireitaEsquerdaB {
+  0% { transform: translateX(68px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes cardEsquerdaDireitaA {
+  0% { transform: translateX(-68px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes cardEsquerdaDireitaB {
+  0% { transform: translateX(-68px); }
+  100% { transform: translateX(0); }
+}
+
+.anim-mes-avancar-a {
+  animation: cardDireitaEsquerdaA 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-mes-avancar-b {
+  animation: cardDireitaEsquerdaB 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-mes-voltar-a {
+  animation: cardEsquerdaDireitaA 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-mes-voltar-b {
+  animation: cardEsquerdaDireitaB 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
